@@ -24,8 +24,7 @@ default-groups = ["dev", "zarr3"]
 dependencies = [
     { name = "fsspec" },
     { name = "numpy" },
-    { name = "zarr", version = "2.18.7", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.14' and extra == 'extra-17-aind-ephys-assets-si') or (extra == 'extra-17-aind-ephys-assets-si' and extra == 'group-17-aind-ephys-assets-zarr3')" },
-    { name = "zarr", version = "3.1.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.14' or extra != 'extra-17-aind-ephys-assets-si' or extra == 'group-17-aind-ephys-assets-zarr3'" },
+    { name = "zarr" },
 ]
 
 [package.optional-dependencies]
@@ -35,7 +34,8 @@ s3 = [
 si = [
     { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and extra == 'extra-17-aind-ephys-assets-si') or (extra == 'extra-17-aind-ephys-assets-si' and extra == 'group-17-aind-ephys-assets-zarr3')" },
     { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and extra == 'extra-17-aind-ephys-assets-si') or (extra == 'extra-17-aind-ephys-assets-si' and extra == 'group-17-aind-ephys-assets-zarr3')" },
-    { name = "spikeinterface" },
+    { name = "spikeinterface", version = "0.105.3", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.14' and extra == 'extra-17-aind-ephys-assets-si') or (extra == 'extra-17-aind-ephys-assets-si' and extra == 'group-17-aind-ephys-assets-zarr3')" },
+    { name = "spikeinterface", version = "0.106.2", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.14' and extra == 'extra-17-aind-ephys-assets-si') or (extra == 'extra-17-aind-ephys-assets-si' and extra == 'group-17-aind-ephys-assets-zarr3')" },
 ]
 
 [package.dev-dependencies]
@@ -61,7 +61,7 @@ types = [
     { name = "mypy" },
 ]
 zarr3 = [
-    { name = "zarr", version = "3.1.6", source = { registry = "https://pypi.org/simple" } },
+    { name = "zarr" },
 ]
 
 [package.metadata]
@@ -265,12 +265,6 @@ sdist = { url = "https://files.pythonhosted.org/packages/35/5d/752690df9ef5b76e1
 wheels = [
     { url = "https://files.pythonhosted.org/packages/81/29/5ecc3a15d5a33e31b26c11426c45c501e439cb865d0bff96315d86443b78/appnope-0.1.4-py2.py3-none-any.whl", hash = "sha256:502575ee11cd7a28c0205f379b525beefebab9d161b7c964670864014ed7213c", size = 4321, upload-time = "2024-02-06T09:43:09.663Z" },
 ]
-
-[[package]]
-name = "asciitree"
-version = "0.3.3"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/2d/6a/885bc91484e1aa8f618f6f0228d76d0e67000b0fdd6090673b777e311913/asciitree-0.3.3.tar.gz", hash = "sha256:4aa4b9b649f85e3fcb343363d97564aa1fb62e249677f2e18a96765145cc0f6e", size = 3951, upload-time = "2016-09-05T19:10:42.681Z" }
 
 [[package]]
 name = "asttokens"
@@ -708,42 +702,11 @@ wheels = [
 ]
 
 [[package]]
-name = "deprecated"
-version = "1.3.1"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version < '3.12'",
-]
-dependencies = [
-    { name = "wrapt", marker = "(python_full_version < '3.12' and extra == 'extra-17-aind-ephys-assets-si') or (extra == 'extra-17-aind-ephys-assets-si' and extra == 'group-17-aind-ephys-assets-zarr3')" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/49/85/12f0a49a7c4ffb70572b6c2ef13c90c88fd190debda93b23f026b25f9634/deprecated-1.3.1.tar.gz", hash = "sha256:b1b50e0ff0c1fddaa5708a2c6b0a6588bb09b892825ab2b214ac9ea9d92a5223", size = 2932523, upload-time = "2025-10-30T08:19:02.757Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/84/d0/205d54408c08b13550c733c4b85429e7ead111c7f0014309637425520a9a/deprecated-1.3.1-py2.py3-none-any.whl", hash = "sha256:597bfef186b6f60181535a29fbe44865ce137a5079f295b479886c82729d5f3f", size = 11298, upload-time = "2025-10-30T08:19:00.758Z" },
-]
-
-[[package]]
-name = "deprecated"
-version = "3.0.0"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version == '3.13.*'",
-    "python_full_version == '3.12.*'",
-]
-dependencies = [
-    { name = "wrapt", marker = "(python_full_version >= '3.12' and python_full_version < '3.14' and extra == 'extra-17-aind-ephys-assets-si') or (extra == 'extra-17-aind-ephys-assets-si' and extra == 'group-17-aind-ephys-assets-zarr3')" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/f7/9c/16649913bf14c73e0a9453782e148362ff2657067deff6aa9c7ebcddcc31/deprecated-3.0.0.tar.gz", hash = "sha256:16850204d3a1e6bb0acd06bff48d96e8b0a0d25d1c52f71705405a0f4894192d", size = 166912, upload-time = "2026-09-26T13:58:10.675Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/83/ae/676feae8e4644a6d7169951a97f61c56f416c73f67bf1761f2461d75cc81/deprecated-3.0.0-py3-none-any.whl", hash = "sha256:58204cf4a7f6270d547af5c278ee7a6bb56045a4b3d8441a1cd11660f41b7939", size = 21912, upload-time = "2026-09-26T13:58:09.458Z" },
-]
-
-[[package]]
 name = "donfig"
 version = "0.8.1.post1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "pyyaml", marker = "python_full_version >= '3.14' or extra != 'extra-17-aind-ephys-assets-si' or extra == 'group-17-aind-ephys-assets-zarr3'" },
+    { name = "pyyaml" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/25/71/80cc718ff6d7abfbabacb1f57aaa42e9c1552bfdd01e64ddd704e4a03638/donfig-0.8.1.post1.tar.gz", hash = "sha256:3bef3413a4c1c601b585e8d297256d0c1470ea012afa6e8461dc28bfb7c23f52", size = 19506, upload-time = "2024-05-23T14:14:31.513Z" }
 wheels = [
@@ -757,15 +720,6 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/cc/28/c14e053b6762b1044f34a13aab6859bbf40456d37d23aa286ac24cfd9a5d/executing-2.2.1.tar.gz", hash = "sha256:3632cc370565f6648cc328b32435bd120a1e4ebb20c77e3fdde9a13cd1e533c4", size = 1129488, upload-time = "2025-09-01T09:48:10.866Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/c1/ea/53f2148663b321f21b5a606bd5f191517cf40b7072c0497d3c92c4a13b1e/executing-2.2.1-py2.py3-none-any.whl", hash = "sha256:760643d3452b4d777d295bb167ccc74c64a81df23fb5e08eff250c425a4b2017", size = 28317, upload-time = "2025-09-01T09:48:08.5Z" },
-]
-
-[[package]]
-name = "fasteners"
-version = "0.20"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/2d/18/7881a99ba5244bfc82f06017316ffe93217dbbbcfa52b887caa1d4f2a6d3/fasteners-0.20.tar.gz", hash = "sha256:55dce8792a41b56f727ba6e123fcaee77fd87e638a6863cec00007bfea84c8d8", size = 25087, upload-time = "2025-08-11T10:19:37.785Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/51/ac/e5d886f892666d2d1e5cb8c1a41146e1d79ae8896477b1153a21711d3b44/fasteners-0.20-py3-none-any.whl", hash = "sha256:9422c40d1e350e4259f509fb2e608d6bc43c0136f79a00db1b49046029d0b3b7", size = 18702, upload-time = "2025-08-11T10:19:35.716Z" },
 ]
 
 [[package]]
@@ -1372,48 +1326,11 @@ wheels = [
 
 [[package]]
 name = "numcodecs"
-version = "0.15.2"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version == '3.13.*'",
-    "python_full_version == '3.12.*'",
-    "python_full_version < '3.12'",
-]
-dependencies = [
-    { name = "deprecated", version = "1.3.1", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' and extra == 'extra-17-aind-ephys-assets-si') or (extra == 'extra-17-aind-ephys-assets-si' and extra == 'group-17-aind-ephys-assets-zarr3')" },
-    { name = "deprecated", version = "3.0.0", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.12' and python_full_version < '3.14' and extra == 'extra-17-aind-ephys-assets-si') or (extra == 'extra-17-aind-ephys-assets-si' and extra == 'group-17-aind-ephys-assets-zarr3')" },
-    { name = "numpy", marker = "(python_full_version < '3.14' and extra == 'extra-17-aind-ephys-assets-si') or (extra == 'extra-17-aind-ephys-assets-si' and extra == 'group-17-aind-ephys-assets-zarr3')" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/af/00/518589a9a53ff34640cb03dde5b1d6e16a798e0eaf5a8ea2465f4b4bae35/numcodecs-0.15.2.tar.gz", hash = "sha256:6addf2f278d7a22253b1f7b485c3f144bda395adbd6842a0e01ae0a32356daaa", size = 6279071, upload-time = "2026-10-20T19:26:19.115Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/02/b2/2cc39882d095f84ab0c47cb1c9766fc646ddf667a9aa7aaea973887d2ed5/numcodecs-0.15.2-cp311-cp311-macosx_10_9_x86_64.whl", hash = "sha256:02a5345de3a92a7b8eda5dd1c0e1cbcaecc0f18a1e5d71f5fe80e91652392455", size = 1629399, upload-time = "2026-10-20T19:26:00.296Z" },
-    { url = "https://files.pythonhosted.org/packages/19/97/578bfe8086ab9227401e9df23de1237f6d73d4b7cf2a7a0a35cf44f55ce4/numcodecs-0.15.2-cp311-cp311-macosx_11_0_arm64.whl", hash = "sha256:b391c1a52041b94c80e2a6bf324ba5a2a9d208d727e1d306affdf3869d12d0e8", size = 1173913, upload-time = "2026-10-20T19:26:02.121Z" },
-    { url = "https://files.pythonhosted.org/packages/d5/e3/db35977349b5d986a1d23b97cacd50d627d875b30040b0aedbc1e7f11522/numcodecs-0.15.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:e2e5040ad1cd5b33487d6f8631893dcc166104b9fa8d133a4609c3727e33cb51", size = 9053288, upload-time = "2026-10-20T19:26:03.677Z" },
-    { url = "https://files.pythonhosted.org/packages/83/04/cd7d67a780fecd1ec22255a1ab49aafa28c67d60a6b53120f7e1203dda3b/numcodecs-0.15.2-cp311-cp311-win_amd64.whl", hash = "sha256:0f7af806e4ab213db2c26c3cb588b044b9d131f4a392805c5491bd6e91f9ba58", size = 851409, upload-time = "2026-10-20T19:26:05.668Z" },
-    { url = "https://files.pythonhosted.org/packages/64/c8/c481098460834304566956096d0f238bc7affe6431d6644807252ccb74dd/numcodecs-0.15.2-cp312-cp312-macosx_10_13_x86_64.whl", hash = "sha256:770a82f9f4aad16f9428e07f6ba5326a890dd923ddddb53211a7015cde9edad4", size = 1661800, upload-time = "2026-10-20T19:26:06.881Z" },
-    { url = "https://files.pythonhosted.org/packages/ee/59/79deae260da14d871744a6987aa9e402bf5d00ec6c6bd8a764bfb4e9932b/numcodecs-0.15.2-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:fe01c37935d2e31f33336d6fd252b521472fecf6585e7d807644ae5072684cda", size = 1167524, upload-time = "2026-10-20T19:26:08.142Z" },
-    { url = "https://files.pythonhosted.org/packages/c6/f4/83fd6bb6619319294da377552b15ccd403792f33aaf3f17d0d985e107032/numcodecs-0.15.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:0735bfb42908cc2a563559ef29c069b2ba3c7642779b990e03f768798813f1ba", size = 9030015, upload-time = "2026-10-20T19:26:09.593Z" },
-    { url = "https://files.pythonhosted.org/packages/a3/3f/260e6760310edff87a47494bf4cb4343a9e48eebea063c55e9f154930b59/numcodecs-0.15.2-cp312-cp312-win_amd64.whl", hash = "sha256:39a125df58666bf58a5926c5733defaddeebe8ed2db6b1bd646f0712c5f6d8c5", size = 847919, upload-time = "2026-10-20T19:26:11.601Z" },
-    { url = "https://files.pythonhosted.org/packages/7c/df/6f5d2936889087b19ac2a9f0386ccb0011f9eccf22bd2b086c77a34d199e/numcodecs-0.15.2-cp313-cp313-macosx_10_13_x86_64.whl", hash = "sha256:6bdab7226fd0985672e9dd887ca5331baea94a6f94c4b40c55879a80dd2a6de1", size = 1658528, upload-time = "2026-10-20T19:26:13.008Z" },
-    { url = "https://files.pythonhosted.org/packages/85/6b/6ef3129928164ac7b18efbe064c48dc3d4420326641e47577608775f544c/numcodecs-0.15.2-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:3a5f2c16ad86a3ec5ba5722c355ed873de8d2a2603265a611ed11881e354f600", size = 1164301, upload-time = "2026-10-20T19:26:14.272Z" },
-    { url = "https://files.pythonhosted.org/packages/02/d7/ffafab0532f62b02cbc90c3ad9c3a58921770b0d0e6a18a1028c51d4d6f9/numcodecs-0.15.2-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:cc93eb4f34eab02074b18f3cee698d36e0fde3cd5c6e2f8c56bdedd792fcc155", size = 8976354, upload-time = "2026-10-20T19:26:15.773Z" },
-    { url = "https://files.pythonhosted.org/packages/8b/ff/904fb9a49fd78801d8f57c19f2193785e8dc242c0f077baf7949f65384a7/numcodecs-0.15.2-cp313-cp313-win_amd64.whl", hash = "sha256:b1c684e0c2113a06cf29263a4311c6f86c710ece72d0729a355bbdb2220e2328", size = 843902, upload-time = "2026-10-20T19:26:17.447Z" },
-]
-
-[[package]]
-name = "numcodecs"
 version = "0.16.5"
 source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version >= '3.14' and extra == 'extra-17-aind-ephys-assets-si' and extra != 'group-17-aind-ephys-assets-zarr3'",
-    "python_full_version >= '3.12' and extra != 'extra-17-aind-ephys-assets-si' and extra == 'group-17-aind-ephys-assets-zarr3'",
-    "python_full_version >= '3.12' and extra != 'extra-17-aind-ephys-assets-si' and extra != 'group-17-aind-ephys-assets-zarr3'",
-    "python_full_version < '3.12' and extra != 'extra-17-aind-ephys-assets-si' and extra == 'group-17-aind-ephys-assets-zarr3'",
-    "python_full_version < '3.12' and extra != 'extra-17-aind-ephys-assets-si' and extra != 'group-17-aind-ephys-assets-zarr3'",
-]
 dependencies = [
-    { name = "numpy", marker = "python_full_version >= '3.14' or extra != 'extra-17-aind-ephys-assets-si' or extra == 'group-17-aind-ephys-assets-zarr3'" },
-    { name = "typing-extensions", marker = "python_full_version >= '3.14' or extra != 'extra-17-aind-ephys-assets-si' or extra == 'group-17-aind-ephys-assets-zarr3'" },
+    { name = "numpy" },
+    { name = "typing-extensions" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/44/bd/8a391e7c356366224734efd24da929cc4796fff468bfb179fe1af6548535/numcodecs-0.16.5.tar.gz", hash = "sha256:0d0fb60852f84c0bd9543cc4d2ab9eefd37fc8efcc410acd4777e62a1d300318", size = 6276387, upload-time = "2025-11-21T02:49:48.986Z" }
 wheels = [
@@ -1559,11 +1476,11 @@ wheels = [
 
 [[package]]
 name = "pip"
-version = "26.0.1"
+version = "26.2"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/48/83/0d7d4e9efe3344b8e2fe25d93be44f64b65364d3c8d7bc6dc90198d5422e/pip-26.0.1.tar.gz", hash = "sha256:c4037d8a277c89b320abe636d59f91e6d0922d08a05b60e85e53b296613346d8", size = 1812747, upload-time = "2026-02-05T02:20:18.702Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/db/96/e6f8e9d9d7b9cc4457092712a7e919c3186aa2c2fa9ffed2c5d29cc947e8/pip-26.2.tar.gz", hash = "sha256:2d8542afcc84cdd8e846c2b36b2861fad1da376dd98f8e7113e9108a3c331690", size = 1848845, upload-time = "2026-07-29T21:57:56.407Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/de/f0/c81e05b613866b76d2d1066490adf1a3dbc4ee9d9c839961c3fc8a6997af/pip-26.0.1-py3-none-any.whl", hash = "sha256:bdb1b08f4274833d62c1aa29e20907365a2ceb950410df15fc9521bad440122b", size = 1787723, upload-time = "2026-02-05T02:20:16.416Z" },
+    { url = "https://files.pythonhosted.org/packages/62/36/a3aed958d60531cb442b7ab4596cda7b3621cfb916f8ae1d6769795c7dc1/pip-26.2-py3-none-any.whl", hash = "sha256:931c303696af6fa3417112103b1cad26890e5a07eccb5b99783700e33f2b8aad", size = 1816475, upload-time = "2026-07-29T21:57:54.763Z" },
 ]
 
 [[package]]
@@ -1588,14 +1505,36 @@ wheels = [
 name = "probeinterface"
 version = "0.4.2"
 source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.14'",
+]
 dependencies = [
-    { name = "numpy" },
-    { name = "packaging" },
-    { name = "requests" },
+    { name = "numpy", marker = "python_full_version >= '3.14'" },
+    { name = "packaging", marker = "python_full_version >= '3.14'" },
+    { name = "requests", marker = "python_full_version >= '3.14'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/ef/d7/e741c6b6b0bedd3f60d8a074b44525e5b0edf81250658b5a8af16c428337/probeinterface-0.4.2.tar.gz", hash = "sha256:d859f2f7298cc255c8a94370d06b1b7f1328f883d37d7032f8b3eb05705a34bc", size = 6756127, upload-time = "2026-10-16T13:05:55.017Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/c8/20/9e076eaad929cf13607c664c3f13feeea06fe586c7732e674d51d30b0311/probeinterface-0.4.2-py3-none-any.whl", hash = "sha256:c194abc44203932063895f8c342650e89fe314ae1eab02123fe965f4cf7f718b", size = 78501, upload-time = "2026-10-16T13:05:53.582Z" },
+]
+
+[[package]]
+name = "probeinterface"
+version = "0.5.0"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version == '3.13.*'",
+    "python_full_version == '3.12.*'",
+    "python_full_version < '3.12'",
+]
+dependencies = [
+    { name = "numpy", marker = "python_full_version < '3.14'" },
+    { name = "packaging", marker = "python_full_version < '3.14'" },
+    { name = "requests", marker = "python_full_version < '3.14'" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/1b/7f/e76247ce8a52fa503e8f7fdb3c2a9f046aea7e2dc1c5cd7b2b5c0c6e05bb/probeinterface-0.5.0.tar.gz", hash = "sha256:f6dd5fd5ae662aa5180c4039de233b5e3a31a1e6d15c67be994d2625b037b95b", size = 6757931, upload-time = "2026-11-13T10:05:29.322Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/b6/12/36b71ac01069c46e648d6931362f3886ab38ac0d2abc129458b1bb03afd1/probeinterface-0.5.0-py3-none-any.whl", hash = "sha256:476dee27a8bf8e9baccc0f50e9b795d408c980b22e0d08e110351813b5463f4c", size = 79311, upload-time = "2026-11-13T10:05:27.593Z" },
 ]
 
 [[package]]
@@ -2283,22 +2222,47 @@ wheels = [
 name = "spikeinterface"
 version = "0.105.3"
 source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.14'",
+]
 dependencies = [
-    { name = "neo" },
-    { name = "numcodecs", version = "0.15.2", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.14' and extra == 'extra-17-aind-ephys-assets-si') or (extra == 'extra-17-aind-ephys-assets-si' and extra == 'group-17-aind-ephys-assets-zarr3')" },
-    { name = "numcodecs", version = "0.16.5", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.14' and extra == 'extra-17-aind-ephys-assets-si') or (extra == 'extra-17-aind-ephys-assets-si' and extra == 'group-17-aind-ephys-assets-zarr3')" },
-    { name = "numpy" },
-    { name = "packaging" },
-    { name = "probeinterface" },
-    { name = "pydantic" },
-    { name = "threadpoolctl" },
-    { name = "tqdm" },
-    { name = "zarr", version = "2.18.7", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.14' and extra == 'extra-17-aind-ephys-assets-si') or (extra == 'extra-17-aind-ephys-assets-si' and extra == 'group-17-aind-ephys-assets-zarr3')" },
-    { name = "zarr", version = "3.1.6", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.14' and extra == 'extra-17-aind-ephys-assets-si') or (extra == 'extra-17-aind-ephys-assets-si' and extra == 'group-17-aind-ephys-assets-zarr3')" },
+    { name = "neo", marker = "python_full_version >= '3.14'" },
+    { name = "numcodecs", marker = "python_full_version >= '3.14'" },
+    { name = "numpy", marker = "python_full_version >= '3.14'" },
+    { name = "packaging", marker = "python_full_version >= '3.14'" },
+    { name = "probeinterface", version = "0.4.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.14'" },
+    { name = "pydantic", marker = "python_full_version >= '3.14'" },
+    { name = "threadpoolctl", marker = "python_full_version >= '3.14'" },
+    { name = "tqdm", marker = "python_full_version >= '3.14'" },
+    { name = "zarr", marker = "python_full_version >= '3.14'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/57/bc/2d13ddceb4e464e6f4729750615b5f592accab5b5e9b61dd1e6eb069d1d7/spikeinterface-0.105.3.tar.gz", hash = "sha256:147a93df65270706ccc309574c768aca4eb482d62d8496c0dcabb8cfb6bd3a67", size = 979834, upload-time = "2026-10-20T12:18:35.696Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/12/4d/e6034d6a36d54d6114117e841d7f401d133373ac041ab6b9f7144394bbf5/spikeinterface-0.105.3-py3-none-any.whl", hash = "sha256:e461ed690c60a6beb3f7519ba7ef649eda82579b358c90824bdfedfb4173fc33", size = 1204302, upload-time = "2026-10-20T12:18:33.616Z" },
+]
+
+[[package]]
+name = "spikeinterface"
+version = "0.106.2"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version == '3.13.*'",
+    "python_full_version == '3.12.*'",
+    "python_full_version < '3.12'",
+]
+dependencies = [
+    { name = "neo", marker = "python_full_version < '3.14'" },
+    { name = "numpy", marker = "python_full_version < '3.14'" },
+    { name = "packaging", marker = "python_full_version < '3.14'" },
+    { name = "probeinterface", version = "0.5.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.14'" },
+    { name = "pydantic", marker = "python_full_version < '3.14'" },
+    { name = "threadpoolctl", marker = "python_full_version < '3.14'" },
+    { name = "tqdm", marker = "python_full_version < '3.14'" },
+    { name = "zarr", marker = "python_full_version < '3.14'" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/81/8e/a7923570ab9442508e5ef482a882bf2ff2d3c7c4e9ec93485bcf8238cc51/spikeinterface-0.106.2.tar.gz", hash = "sha256:69cc65e6e01cf9fcb975b8f3fb17f2f7c911effd3a310a6edc23b2e1920b5fda", size = 1000104, upload-time = "2026-12-21T16:07:40.594Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/6a/91/8b6b05c028069ed1f60cc194e0202147f8fd898654ae1ff7e1718696efe0/spikeinterface-0.106.2-py3-none-any.whl", hash = "sha256:dce3d9f30b57b441b4400da193a273ab2c207ae56dc4fcc7567c29191da30f54", size = 1218785, upload-time = "2026-12-21T16:07:39.003Z" },
 ]
 
 [[package]]
@@ -2663,42 +2627,15 @@ wheels = [
 
 [[package]]
 name = "zarr"
-version = "2.18.7"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version == '3.13.*'",
-    "python_full_version == '3.12.*'",
-    "python_full_version < '3.12'",
-]
-dependencies = [
-    { name = "asciitree", marker = "(python_full_version < '3.14' and extra == 'extra-17-aind-ephys-assets-si') or (extra == 'extra-17-aind-ephys-assets-si' and extra == 'group-17-aind-ephys-assets-zarr3')" },
-    { name = "fasteners", marker = "(python_full_version < '3.14' and sys_platform != 'emscripten' and extra == 'extra-17-aind-ephys-assets-si') or (extra == 'extra-17-aind-ephys-assets-si' and extra == 'group-17-aind-ephys-assets-zarr3')" },
-    { name = "numcodecs", version = "0.15.2", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.14' and extra == 'extra-17-aind-ephys-assets-si') or (extra == 'extra-17-aind-ephys-assets-si' and extra == 'group-17-aind-ephys-assets-zarr3')" },
-    { name = "numpy", marker = "(python_full_version < '3.14' and extra == 'extra-17-aind-ephys-assets-si') or (extra == 'extra-17-aind-ephys-assets-si' and extra == 'group-17-aind-ephys-assets-zarr3')" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/da/1d/01cf9e3ab2d85190278efc3fca9f68563de35ae30ee59e7640e3af98abe3/zarr-2.18.7.tar.gz", hash = "sha256:b2b8f66f14dac4af66b180d2338819981b981f70e196c9a66e6bfaa9e59572f5", size = 3604558, upload-time = "2025-04-09T07:59:28.482Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/5e/d8/9ffd8c237b3559945bb52103cf0eed64ea098f7b7f573f8d2962ef27b4b2/zarr-2.18.7-py3-none-any.whl", hash = "sha256:ac3dc4033e9ae4e9d7b5e27c97ea3eaf1003cc0a07f010bd83d5134bf8c4b223", size = 211273, upload-time = "2025-04-09T07:59:27.039Z" },
-]
-
-[[package]]
-name = "zarr"
 version = "3.1.6"
 source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version >= '3.14' and extra == 'extra-17-aind-ephys-assets-si' and extra != 'group-17-aind-ephys-assets-zarr3'",
-    "python_full_version >= '3.12' and extra != 'extra-17-aind-ephys-assets-si' and extra == 'group-17-aind-ephys-assets-zarr3'",
-    "python_full_version >= '3.12' and extra != 'extra-17-aind-ephys-assets-si' and extra != 'group-17-aind-ephys-assets-zarr3'",
-    "python_full_version < '3.12' and extra != 'extra-17-aind-ephys-assets-si' and extra == 'group-17-aind-ephys-assets-zarr3'",
-    "python_full_version < '3.12' and extra != 'extra-17-aind-ephys-assets-si' and extra != 'group-17-aind-ephys-assets-zarr3'",
-]
 dependencies = [
-    { name = "donfig", marker = "python_full_version >= '3.14' or extra != 'extra-17-aind-ephys-assets-si' or extra == 'group-17-aind-ephys-assets-zarr3'" },
-    { name = "google-crc32c", marker = "python_full_version >= '3.14' or extra != 'extra-17-aind-ephys-assets-si' or extra == 'group-17-aind-ephys-assets-zarr3'" },
-    { name = "numcodecs", version = "0.16.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.14' or extra != 'extra-17-aind-ephys-assets-si' or extra == 'group-17-aind-ephys-assets-zarr3'" },
-    { name = "numpy", marker = "python_full_version >= '3.14' or extra != 'extra-17-aind-ephys-assets-si' or extra == 'group-17-aind-ephys-assets-zarr3'" },
-    { name = "packaging", marker = "python_full_version >= '3.14' or extra != 'extra-17-aind-ephys-assets-si' or extra == 'group-17-aind-ephys-assets-zarr3'" },
-    { name = "typing-extensions", marker = "python_full_version >= '3.14' or extra != 'extra-17-aind-ephys-assets-si' or extra == 'group-17-aind-ephys-assets-zarr3'" },
+    { name = "donfig" },
+    { name = "google-crc32c" },
+    { name = "numcodecs" },
+    { name = "numpy" },
+    { name = "packaging" },
+    { name = "typing-extensions" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/31/5a/b8a0cf39a14c770c30bd1f2d120c54000c8cd9e84e8e79f38d9a7ce58071/zarr-3.1.6.tar.gz", hash = "sha256:d95e72cbea4b90e9a70679468b8266400331756232576ae2b43400ac5108d0eb", size = 386531, upload-time = "2026-03-23T17:25:18.748Z" }
 wheels = [
